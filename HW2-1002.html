@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HW訂購表單</title>
+</head>
+
+<body>
+    <h1>訂購表單</h1>
+    <form action="/submit-order" method="post">
+        <fieldset>
+            <legend>商品選擇</legend>
+            <p>選擇商品 : </p>
+            <input type="checkbox" id="product1" name="products" value="product1">
+            <label for="product1">無線藍牙耳機 - $1,990</label>
+            <select name="color" id="color">
+                <option value="">選擇顏色</option>
+                <option value="black">黑色</option>
+                <option value="white">白色</option>
+                <option value="blue">藍色</option>
+                <option value="pink">粉色</option>
+            </select>
+            <label for="quantity1">數量 : </label>
+            <input type="number" id="quantity1" name="quantity1" min="1" max="5" value="1">
+            <p>
+                <input type="checkbox" id="product2" name="products" value="product2">
+                <label for="product2">USB-C 充電線 - $299</label>
+                <label for="quantity2">數量 : </label>
+                <input type="number" id="quantity2" name="quantity2" min="1" max="5" value="1">
+            </p>
+            <p>
+                <input type="checkbox" id="product3" name="products" value="product3">
+                <label for="product3">行動電源 - $899</label>
+                <label for="quantity3">數量 : </label>
+                <input type="number" id="quantity3" name="quantity3" min="1" max="5" value="1">
+            </p>
+            <p>
+                <input type="checkbox" id="product4" name="products" value="product4">
+                <label for="product4">手機支架 - $199</label>
+                <label for="quantity4">數量 : </label>
+                <input type="number" id="quantity4" name="quantity4" min="1" max="5" value="1">
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>收件人資訊</legend>
+            <p>
+                <label for="name">收件人姓名 : </label>
+                <input type="text" id="name" name="name" placeholder="請輸入姓名" required>
+            </p>
+            <p>
+                <label for="phone">收件人電話 : </label>
+                <input type="tel" id="phone" name="phone" placeholder="09xx-xxx-xxx" required>
+            </p>
+            <p>
+                <label for="mail">電子郵件 : </label>
+                <input type="email" id="mail" name="mail">
+            </p>
+            <p>
+                <label for="address">收件地址 : </label>
+                <textarea type="text" id="address" name="address" rows="2" cols="50" placeholder="請輸入完整地址"
+                    required></textarea>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>配送選項</legend>
+            <p>配送方式 : </p>
+            <p>
+                <input type="radio" id="standard-delivery" name="shipping" value="standard-delivery" required>
+                <label for="standard-delivery">標準配送 (3-5個工作天) - 免費</label>
+            </p>
+            <p>
+                <input type="radio" id="express-delivery" name="shipping" value="express-delivery">
+                <label for="express-delivery">快速配送 (1-2個工作天) - $100</label>
+            </p>
+            <p>
+                <input type="radio" id="overnight--delivery" name="shipping" value="overnight--delivery">
+                <label for="overnight--delivery">隔夜配送 (次日送達) - $200</label>
+            </p>
+            <label for="delivery-time">希望配送時間 : </label>
+            <select name="delivery-time" id="delivery-time">
+                <option value="">不指定</option>
+                <option value="morning">上午 (09:00 - 12:00)</option>
+                <option value="afternoon">下午 (12:00 - 18:00)</option>
+                <option value="evening">晚上 (18:00 - 21:00)</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>付款方式</legend>
+            <p>
+                <input type="radio" id="credit-card" name="payment" value="credit-card" required>
+                <label for="credit-card">信用卡付款</label>
+            </p>
+            <p>
+                <input type="radio" id="atm" name="payment" value="atm">
+                <label for="atm">ATM轉帳</label>
+            </p>
+            <p>
+                <input type="radio" id="cash-on-delivery" name="payment" value="cash-on-delivery">
+                <label for="cash-on-delivery">貨到付款</label>
+            </p>
+        </fieldset>
+        <fieldset>
+            <legend>其他資訊</legend>
+            <p>
+                <label for="discount">優惠券代碼 : </label>
+                <input type="text" id="discount" name="discount" placeholder="請輸入優惠券代碼">
+            </p>
+            <p>訂單備註 : </p>
+            <textarea name="note" id="note" rows="4" cols="50" placeholder="有任何特殊需求請在此說明..."></textarea>
+            <p>
+                <input type="checkbox" name="news" id="news1">
+                <label for="news1">我希望收到最新商品資訊及優惠訊息</label>
+            </p>
+            <p>
+                <input type="checkbox" name="terms" id="terms" required>
+                <label for="terms">我已閱讀並同意 <a href="?">購物條款</a> 及 <a href="?">隱私政策</a></label>
+            </p>
+        </fieldset>
+        <button type="submit">確認訂單</button>
+        <button type="clear">清除表單</button>
+    </form>
+</body>
+
+</html>
